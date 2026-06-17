@@ -1,7 +1,19 @@
-# Resume
+# ברכי כהן — רזומה ופרויקטים
 
-This repository contains my resume files. This update adds a README, LICENSE, .gitignore, and a GitHub Actions CI workflow that lints Markdown and builds a PDF (if pandoc is available).
+ברוכים הבאים לריפוזיטורי שבו שמור הרזומה והקישורים לפרויקטים שלי.
 
-## Projects
-The list below links to repositories under the BrachiCohen account (auto-generated).
+## קבצים בריפו
+- Brachi.docx — קובץ הרזומה המקורי (נשאר לפי בקשתך).
+- בעתיד ניתן להמיר ל-esume.md ולבנות PDF/HTML דרך ה־CI.
 
+## פרויקטים
+
+
+## איך לבנות
+- יש GitHub Actions שמריץ markdownlint ומנסה להרכיב PDF אם קיים esume.md.
+
+## רישיון
+MIT — ראו LICENSE
+
+## יצירת קשר
+- GitHub: https://github.com/BrachiCohen
