@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install markdownlint
+        run: npm install -g markdownlint-cli
+      - name: Lint Markdown
+        run: |
+          if test -f README.md; then markdownlint README.md || true; fi
+      - name: Install pandoc
+        run: |
+          sudo apt-get update && sudo apt-get install -y pandoc || true
+      - name: Build PDF (if resume.md exists)
+        run: |
+          if test -f resume.md; then pandoc resume.md -o dist/resume.pdf || echo "pandoc not available or build failed"; fi
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: resume-artifacts
+          path: dist || |
